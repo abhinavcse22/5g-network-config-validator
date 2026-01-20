@@ -4,6 +4,12 @@ Orchestrates multiple AI agents for digital twin simulation and analysis
 """
 
 import os
+
+# Set placeholder OpenAI key BEFORE importing CrewAI to prevent initialization error
+# CrewAI checks for this even when using other providers like Groq
+if not os.environ.get("OPENAI_API_KEY"):
+    os.environ["OPENAI_API_KEY"] = "sk-placeholder-not-used"
+
 from crewai import Agent, Task, Crew, Process
 from typing import Dict, List, Optional, Any
 
