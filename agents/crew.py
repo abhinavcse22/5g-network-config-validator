@@ -185,6 +185,7 @@ class DigitalTwinCrew:
             tasks=[strategy_task, simulation_task, analysis_task],
             process=Process.sequential,
             verbose=True,
+            manager_llm=self.llm,
         )
 
         result = crew.kickoff()
